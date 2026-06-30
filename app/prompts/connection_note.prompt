@@ -1,0 +1,24 @@
+Generate a personalized LinkedIn connection request note for:
+
+First Name: {first_name}
+Full Name: {full_name}
+Headline: {headline}
+Company: {company}
+Designation: {designation}
+
+Campaign Context:
+Company: {campaign_company}
+Target Designation: {campaign_designation}
+
+Write a brief, authentic note (under 300 characters) that:
+- Addresses them by first name
+- References something specific from their profile (headline, company, or designation)
+- Explains why you'd like to connect (related to the campaign context)
+- Is professional and genuine
+- Avoids generic templates
+- Does not include URLs or promotional content
+
+Example structure:
+"Hi {first_name}, I noticed your experience in {designation} at {company}. I'm reaching out because [specific reason related to campaign]. Would love to connect!"
+
+Generate the note now:

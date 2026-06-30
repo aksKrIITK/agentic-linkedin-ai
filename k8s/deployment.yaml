@@ -1,0 +1,100 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agentic-linkedin-ai
+  labels:
+    app: agentic-linkedin-ai
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: agentic-linkedin-ai
+  template:
+    metadata:
+      labels:
+        app: agentic-linkedin-ai
+    spec:
+      containers:
+      - name: api
+        image: agentic-linkedin-ai:latest
+        ports:
+        - containerPort: 8000
+        env:
+        - name: DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: app-secrets
+              key: database-url
+        - name: REDIS_URL
+          valueFrom:
+            secretKeyRef:
+              name: app-secrets
+              key: redis-url
+        - name: OPENAI_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: app-secrets
+              key: openai-api-key
+        - name: SECRET_KEY
+          valueFrom:
+            secretKeyRef:
+              name: app-secrets
+              key: secret-key
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+        livenessProbe:
+          httpGet:
+            path: /api/v1/health/live
+            port: 8000
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /api/v1/health/ready
+            port: 8000
+          initialDelaySeconds: 10
+          periodSeconds: 5
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agentic-linkedin-ai-worker
+  labels:
+    app: agentic-linkedin-ai-worker
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: agentic-linkedin-ai-worker
+  template:
+    metadata:
+      labels:
+        app: agentic-linkedin-ai-worker
+    spec:
+      containers:
+      - name: worker
+        image: agentic-linkedin-ai:latest
+        command: ["celery", "-A", "app.workers.campaign_worker", "worker", "--loglevel=info"]
+        env:
+        - name: DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: app-secrets
+              key: database-url
+        - name: CELERY_BROKER_URL
+          valueFrom:
+            secretKeyRef:
+              name: app-secrets
+              key: celery-broker-url
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"

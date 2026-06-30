@@ -1,0 +1,18 @@
+Validate the following connection request note:
+
+Note: {note_content}
+Target Profile: {profile_info}
+Campaign Context: {campaign_context}
+
+Check for:
+1. Length (10-300 characters)
+2. Personalization (mentions specific details)
+3. Professional tone
+4. No spam indicators
+5. No URLs or promotional content
+6. Appropriate for LinkedIn
+
+Respond with:
+- Valid: true/false
+- Issues: [list of issues if invalid]
+- Suggestions: [optional improvements]
